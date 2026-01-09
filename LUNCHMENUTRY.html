@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 150%;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px; /* Adjust the padding to leave space around the image */
+        }
+
+        .centered {
+            text-align: center;
+        }
+
+        .food-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px; /* Add margin space below the image */
+        }
+
+        .food-list li {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .centered img {
+            width: 100%; /* Fit the image to the container width */
+            max-width: 1050px; /* Limit the maximum width of the image */
+            height: auto; /* Maintain aspect ratio */
+        }
+        .food-options {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px; /* Add margin space below the image */
+            display:flex;
+        }
+
+        .food-options li {
+            font-size: 20px;
+            margin-bottom: 10px;
+            margin-right: 20px;
+        }
+        .food-options li:hover {
+            cursor:pointer ; /* Change cursor to pointer on hover */
+        }
+
+        .selected-option {
+            font-weight: bold;
+        }
+
+        .option-details {
+            font-size: 18px;
+            margin-top: 20px;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="centered">
+            <img src="image2menu.jpg" alt="Food Image">
+        </div>
+        <ul class="food-list centered">
+            <li><b> L U N C H </b></li>
+            <li><i>Served from 11am</i></li>
+            </br>
+            <li>Brunch</li>
+            </br>
+            <div class="container" ng-controller="foodController">
+            <ul class="food-options centered">
+                <li ng-click="selectOption('Sandwiches')" ng-class="{ 'selected-option': selectedOption === 'Sandwiches' }">Sandwiches</li>
+                <li ng-click="selectOption('Salads')" ng-class="{ 'selected-option': selectedOption === 'Salads' }">Salads</li>
+                <li ng-click="selectOption('Plates, Bowls, Soup')" ng-class="{ 'selected-option': selectedOption === 'Plates, Bowls, Soup' }">Plates, Bowls, Soup</li>
+                <li ng-click="selectOption('Add Ons & Sides')" ng-class="{ 'selected-option': selectedOption === 'Add Ons & Sides' }">Add Ons & Sides</li>
+            </ul>
+            <div class="option-details">
+                <p ng-show="selectedOption">Information for {{ selectedOption }}:</p>
+                <p ng-show="selectedOption === 'Sandwiches'">Option 1 Details Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <p ng-show="selectedOption === 'Salads'">Option 2 Details Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p ng-show="selectedOption === 'Plates, Bowls, Soup'">Option 3 Details Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p ng-show="selectedOption === 'Add Ons & Sides'">Option 4 Details Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            </div>
+            </div>
+            <script>
+                angular.module('foodApp', [])
+                .controller('foodController', function($scope) {
+                    $scope.selectedOption = ''; // Initially, no option is selected
+                    
+                    // Function to select an option
+                    $scope.selectOption = function(option) {
+                        $scope.selectedOption = option;
+                    }
+                });
+            </script>
+            <li><b>Panqueque con Dulce de Leche</b></li>
+            <li>2 rolled crepes filled with banana, dulce de leche, and mixed berries.
+            </br>+add extra whipped cream</li>
+            </br>
+            <li><b>House Omelette</b></li>
+            <li>Build your own organic egg omelette served with house potatoes. And with up to 3 add-ons
+            </br>+-Red Pepper</br>+-Onions</br>+-Spinach</br>-Mushrooms</br>-Ham</br>-Add Avocado</li>
+            </br>
+            <li><b>Humita</b></li>
+            <li>Corn, sautéed onions and cheese empanada.</li>
+            </br>
+            <li><b>Jamon y Queso</b></li>
+            <li>Ham and cheese.</li>
+            </br>
+            <li><b>Verdura</b></li>
+            <li>Baked spinach and ricotta.</li>
+            </br>
+            <li><b>Vegan</b></li>
+            <li>Black bean, sweet potato, corn and onion.</li>
+            </br>
+            <li><b>Hongos</b></li>
+            <li>Mix of mushrooms and cheese.</li>
+            </br>
+            <li><a href="menu.html">Main Menu</a></li>
+        </ul>
+    </div>
+</body>
+</html>

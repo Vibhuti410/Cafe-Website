@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="foodApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 140%;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px; /* Adjust the padding to leave space around the image */
+        }
+
+        .centered {
+            text-align: center;
+        }
+        .food-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px; /* Add margin space below the image */
+        }
+
+        .food-list li {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .centered img {
+            width: 100%; /* Fit the image to the container width */
+            max-width: 1050px; /* Limit the maximum width of the image */
+            height: auto; /* Maintain aspect ratio */
+        }
+
+
+        .food-options {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px; /* Add margin space below the image */
+            display:flex;
+        }
+
+        .food-options li {
+            font-size: 20px;
+            margin-bottom: 10px;
+            margin-right: 20px;
+        }
+        .food-options li:hover {
+            cursor:pointer ; /* Change cursor to pointer on hover */
+        }
+
+        .selected-option {
+            font-weight: bold;
+            list-style: none;
+        }
+
+        .option-details {
+            font-size: 18px;
+            margin-top: 5px;
+            text-align: center;
+            list-style: none;
+        }
+        .option-details ul li{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" ng-controller="foodController">
+        <div class="centered">
+            <img src="image2menu.jpg" alt="Food Image">
+        </div>
+        <ul class="food-list centered">
+            <li><b> L U N C H </b></li>
+            <li><i>Served from 11am</i></li>
+        </ul>
+        <ul class="food-options centered">
+            <li ng-click="selectOption('Sandwiches')" ng-class="{ 'selected-option': selectedOption === 'Sandwiches' }">Sandwiches</li>
+            <li ng-click="selectOption('Salads')" ng-class="{ 'selected-option': selectedOption === 'Salads' }">Salads</li>
+            <li ng-click="selectOption('Plates, Bowls, Soup')" ng-class="{ 'selected-option': selectedOption === 'Plates, Bowls, Soup' }">Plates, Bowls, Soup</li>
+            <li ng-click="selectOption('Add Ons & Sides')" ng-class="{ 'selected-option': selectedOption === 'Add Ons & Sides' }">Add Ons & Sides</li>
+        </ul>
+        <div class="option-details">
+            <p ng-show="selectedOption === 'Sandwiches'">
+                <ul ng-show="selectedOption=='Sandwiches'">
+                    <li><b>LOMITO COMPLETO</b></li>
+                    <li>Steak sandwich with provolone cheese, ham, spring mix, red onions, tomato, mayonnaise,
+                    </br>and a fried egg on top served on house-made brioche</li></br>
+                    <li><b>MILANESA SANDWICH</b></li>
+                    <li>Argentine style breaded and fried cutlet. Choice of: organic chicken, beef or eggplant 
+                    </br>Served with lettuce, tomato, & house-made mayonnaise on house-made brioche</li></br>
+                    <li><b>PANINO IMBATTIBILE</b></li>
+                    <li>Thinly sliced prosciutto, burrata, sun dried tomatoes, arugula, and our house-made 
+                    </br>mayonnaise on grilled focaccia.</li></br>
+                    <li><b>SOUP + GRILLED CHEESE</b></li>
+                    <li>Cup of soup + Cafecito grilled cheese with provolone, caramelized onions & chimichurri
+                    </br>+add Ham</li></br></br>
+                    <li>Add | Substitute</li></br>
+                    <li><b>Mayonnaise</b></li></br>
+                    <li><b>Roasted organic chicken strips</b></li></br>
+                    <li><b>Roasted veggies</b></li></br>
+                    <li><b>Rosemary French Fries</b></li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </p>
+                </ul>
+            <p ng-show="selectedOption === 'Salads'">
+                <ul ng-show="selectedOption=='Salads'">
+                    <li><b>INSALATA PARADISO GF V</b></li>
+                    <li>Roasted sweet potatoes with garlic & rosemary, avocado, mozzarella, tomatoes, mixed greens, pesto.</li></br>
+                    <li><b>ARGENTINE STEAK GF</b></li>
+                    <li>Grilled steak strips, roasted sweet potato, feta, tomatoes, mixed greens with our house balsamic vinaigrette.</li></br>
+                    <li><b>SIDE SALAD V</b></li>
+                    <li>Mixed greens, rosemary sweet potatoes, sliced cucumber, tomatoes, and balsamic vinaigrette.</li></br>
+                    <li><b>FRUIT SALAD VG</b></li>
+                    <li>Freshly cut seasonal fruits.</li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+            <p ng-show="selectedOption === 'Plates, Bowls, Soup'">
+                <ul ng-show="selectedOption=='Plates, Bowls, Soup'">
+                    <li><b>Soup of the day</b></li>
+                    <li>Inquire with your server</br>Cup | Bowl</li></br>
+                    <li><b>Brown Rice Bowl V GF</b></li>
+                    <li>Brown Rice (short grain) with roasted veggies and Gomasio (roasted sesame seeds with sea salt)</br>+ Grilled Beef strips</li></br>
+                    <li><b>MILANESA PLATE</b></li>
+                    <li>Choice of Argentine style milanesa: Organic chicken, beef chicken or eggplant. Served with mashed potatoes and sautéed green</br> beans and onions.</br>+Add: Mushroom gravy.</li></br>               
+                    <li><b>Zesty Salmon</b></li>
+                    <li>Grilled salmon with mashed potatoes, asparagus with lemon butter sauce on the side.</li></br>
+                    <li><b>Ribeye and Rice</b></li>
+                    <li>Ribeye 10 oz grilled served with brown rice, sauteed broccoli, and a demi glaze on the side.</li><br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+            <p ng-show="selectedOption === 'Add Ons & Sides'">
+                <ul ng-show="selectedOption=='Add Ons & Sides'">
+                    <li><b>Mayonnaise</b></br>Freshly house made with organic eggs</li></br>
+                    <li><b>Grilled beef strips</b></li></br>
+                    <li><b>Roasted organic chicken strips</b></li></br>
+                    <li><b>Argentine wild caught red shrimp</b></li></br>
+                    <li><b>Rosemary French Fries</b></li></br>
+                    <li><b>Roasted veggies</b></li></br>
+                    <li><b>Hummus 5oz with naan bread</b></li></br>
+                    <li><b>Portobello mushroom</b></li></br>
+                    <li><b>Gluten free bread</b></li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        angular.module('foodApp', [])
+        .controller('foodController', function($scope) {
+            $scope.selectedOption = 'Sandwiches'; // Initially,sandwiches option is selected
+            
+            // Function to select an option
+            $scope.selectOption = function(option) {
+                $scope.selectedOption = option;
+            }
+        });
+    </script>
+</body>
+</html>

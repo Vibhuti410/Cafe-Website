@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivace</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100%; /* Set height to 100% */
+      overflow: hidden; /* Disable scrolling */
+    }
+
+    header {
+      background-color: #70615c;
+      padding: 10px 5px; /* Adjust padding top and bottom */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: middle;
+      margin: 0;
+      height: 60px; /* Decrease the height of the header */
+    }
+
+    .logo img {
+      height: 100px; /* Adjust as needed */
+      /*width: auto;  Maintain aspect ratio */
+    }
+
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-right: 40px;
+    }
+
+    nav ul li:last-child {
+      margin-right: 10;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000000;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #fffefe; /* Adjust to your preferred hover color */
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .slideshow-container {
+    max-width: 100%;
+    width: 100vw; /* Make the slideshow container full width of the viewport */
+    height: 90vh; /* Make the slideshow container full height of the viewport */
+    position: relative;
+    overflow: hidden;
+}
+
+    .slideshow-container img {
+    width: 100%;
+    height: 100%; /* Set height to 100% of container */
+    object-fit: cover; /* Ensure image covers the container */
+    display: none;
+}
+
+    @media screen and (max-width: 768px) {
+      .logo img {
+        height: 80px; /* Adjust logo height for smaller screens */
+      }
+
+      nav ul li {
+        margin-right: 10px; /* Adjust the gap between menu items for smaller screens */
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo-removebg-preview.png">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menus</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="OurStory.html">Our Story</a></li>
+        <li><a href="SpecialEvents.html">Special Events</a></li>
+        <li><a href="Feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="slideshow-container">
+    <img class="mySlides" src="coffeehousefront.gif">
+    <img class="mySlides" src="coffeehousefront2.gif">
+  </div>
+  <script>
+  var slideIndex = 0;
+    carousel();
+
+    function carousel() {
+      var i;
+      var slides = document.getElementsByClassName("mySlides");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(carousel, 4000); // Change image every 4 seconds
+    }
+  </script>
+ 
+</body>
+</html>

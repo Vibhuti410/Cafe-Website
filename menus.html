@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menus</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    #menuFrame {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .menu-item {
+      margin: 20px;
+      text-align: center;
+    }
+
+    .menu-item img {
+      max-width: 200px;
+      height: auto;
+    }
+
+    .menu-item p {
+      margin-top: 10px;
+      font-weight: bold;
+      flex: 1 1 calc(50% - 40px);
+    }
+  </style>
+</head>
+<body>
+  <div id="menuFrame">
+    <div class="menu-item">
+      <img src="Empanadas.jpg" alt="Empanadas">
+      <p>Empanadas</p>
+    </div>
+    <div class="menu-item">
+      <img src="Lunch.jpg" alt="Lunch">
+      <p>Lunch</p>
+    </div>
+    <div class="menu-item">
+      <img src="Breakfast.jpg" alt="Breakfast">
+      <p>Breakfast</p>
+    </div>
+    <div class="menu-item">
+      <img src="Brunch.jpg" alt="Brunch">
+      <p>Brunch</p>
+    </div>
+    <div class="menu-item">
+        <img src="Hot and cold drinks.jpg" alt="Hot and cold drinks">
+        <p>Hot and cold drinks</p>
+      </div>
+      <div class="menu-item">
+        <img src="Baked goods and desserts.jpg" alt="Baked goods and desserts">
+        <p>Baked goods and desserts</p>
+      </div>
+    <!-- Add more menu items as needed -->
+  </div>
+</body>
+</html>

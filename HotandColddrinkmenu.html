@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="foodApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 130%;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px; /* Adjust the padding to leave space around the image */
+        }
+
+        .centered {
+            text-align: center;
+        }
+        .food-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px; /* Add margin space below the image */
+        }
+
+        .food-list li {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .centered img {
+            width: 100%; /* Fit the image to the container width */
+            max-width: 1050px; /* Limit the maximum width of the image */
+            height: auto; /* Maintain aspect ratio */
+        }
+
+
+        .food-options {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px; /* Add margin space below the image */
+            display:flex;
+        }
+
+        .food-options li {
+            font-size: 20px;
+            margin-bottom: 10px;
+            margin-right: 20px;
+        }
+        .food-options li:hover {
+            cursor:pointer ; /* Change cursor to pointer on hover */
+        }
+
+        .selected-option {
+            font-weight: bold;
+            list-style: none;
+        }
+
+        .option-details {
+            font-size: 18px;
+            margin-top: 5px;
+            text-align: center;
+            list-style: none;
+        }
+        .option-details ul li{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" ng-controller="foodController">
+        <div class="centered">
+            <img src="image5menu.jpg" alt="Food Image">
+        </div>
+        <ul class="food-list centered">
+            <li><b> F R O M  T H E  B A R I S T A </b></li>
+            <li><i>Hot & cold drinks. All day, Every day.</i></li>
+        </ul>
+        <ul class="food-options centered">
+            <li ng-click="selectOption('Juices')" ng-class="{ 'selected-option': selectedOption === 'Juices' }">Juices</li>
+            <li ng-click="selectOption('Coffees')" ng-class="{ 'selected-option': selectedOption === 'Coffees' }">Coffees</li>
+            <li ng-click="selectOption('Teas')" ng-class="{ 'selected-option': selectedOption === 'Teas' }">Teas</li>
+        </ul>
+        <div class="option-details">
+            <p ng-show="selectedOption === 'Juices'">
+                <ul ng-show="selectedOption=='Juices'">
+                    <li>Fresh Squeezed Juice</li></br>
+                    <li><b>Lemonade</b></li></br>
+                    <li><b>Orange Juice glass</b></li></br>
+                    <li><b>Carrot 8oz</b></li></br>
+                    <li><b>Apple 8oz</b></li></br>
+                    <li><b>Mixes 8oz</b></li></br>
+                    <li><b>Lavender Lemonade</b></li></br>
+                    <li><b>Hibiscus Lemonade</b></li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </p>
+                </ul>
+            <p ng-show="selectedOption === 'Coffees'">
+                <ul ng-show="selectedOption=='Coffees'">
+                    <li>We use organic whole milk & Lavazza coffee and espresso. Oat and Almond Milk.</li></br>
+                    <li><b>Espresso</b></li></br>
+                    <li><b>Double Espresso</b></li></br>
+                    <li><b>Cappuccino</b></li></br>
+                    <li><b>Mocha</b></li></br>
+                    <li><b>Americano</b></li></br>
+                    <li><b>Macchiato</b></li></br>
+                    <li><b>Vanilla Latte</b></li></br>
+                    <li><b>Iced Coffee</b></li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+            <p ng-show="selectedOption === 'Teas'">
+                <ul ng-show="selectedOption=='Teas'">
+                    <li>We use organic whole milk.</li></br>
+                    <li><b>Pot of Tea</b></br>+Star of India Black</br>+Earl Grey Francais</li></br>
+                    <li><b>Chai Latte</b></li></br>
+                    <li><b>Iced Black Tea</b></br>1 free refill</li></br>               
+                    <li><b>Iced Hibiscus</b></br>1 free refill</li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        angular.module('foodApp', [])
+        .controller('foodController', function($scope) {
+            $scope.selectedOption = 'Juices'; // Initially,sandwiches option is selected
+            
+            // Function to select an option
+            $scope.selectOption = function(option) {
+                $scope.selectedOption = option;
+            }
+        });
+    </script>
+</body>
+</html>

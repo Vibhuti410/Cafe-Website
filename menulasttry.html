@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menus</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    #menuFrame {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .menu-item {
+      margin: 20px;
+      text-align: center;
+      flex: 1 1 calc(50% - 40px); /* This makes each menu item take up 50% width with a margin of 20px on each side */
+    }
+
+    .menu-item img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .menu-item p {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="menuFrame">
+    <div class="menu-item">
+      <img src="Empanadas.jpg" alt="Empanadas">
+      <p>Empanadas</p>
+    </div>
+    <div class="menu-item">
+      <img src="Lunch.jpg" alt="Lunch">
+      <p>Lunch</p>
+    </div>
+    <div class="menu-item">
+      <img src="Breakfast.jpg" alt="Breakfast">
+      <p>Breakfast</p>
+    </div>
+    <div class="menu-item">
+      <img src="Brunch.jpg" alt="Brunch">
+      <p>Brunch</p>
+    </div>
+    <!-- Add more menu items as needed -->
+  </div>
+</body>
+</html>

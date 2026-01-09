@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="foodApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px; /* Adjust the padding to leave space around the image */
+        }
+
+        .centered {
+            text-align: center;
+        }
+
+        .food-options {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px; /* Add margin space below the image */
+            ;
+        }
+
+        .food-options li {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .selected-option {
+            font-weight: bold;
+        }
+
+        .option-details {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        
+        .option-details ul {
+            padding-left: 20px; /* Add left padding to the list items */
+        }
+    </style>
+</head>
+<body>
+    <div class="container" ng-controller="foodController">
+        <div class="centered">
+            <img src="image2menu.jpg" alt="Food Image">
+        </div>
+        <ul class="food-options centered">
+            <li ng-click="selectOption('Option 1')" ng-class="{ 'selected-option': selectedOption === 'Option 1' }">Option 1</li>
+            <li ng-click="selectOption('Option 2')" ng-class="{ 'selected-option': selectedOption === 'Option 2' }">Option 2</li>
+            <li ng-click="selectOption('Option 3')" ng-class="{ 'selected-option': selectedOption === 'Option 3' }">Option 3</li>
+            <li ng-click="selectOption('Option 4')" ng-class="{ 'selected-option': selectedOption === 'Option 4' }">Option 4</li>
+        </ul>
+        <div class="option-details">
+            <p ng-show="selectedOption">Information for {{ selectedOption }}:</p>
+            <ul ng-show="selectedOption === 'Option 1'">
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3</li>
+            </ul>
+            <ul ng-show="selectedOption === 'Option 2'">
+                <li>Item A</li>
+                <li>Item B</li>
+                <li>Item C</li>
+            </ul>
+            <ul ng-show="selectedOption === 'Option 3'">
+                <li>Item X</li>
+                <li>Item Y</li>
+                <li>Item Z</li>
+            </ul>
+            <ul ng-show="selectedOption === 'Option 4'">
+                <li>Item Alpha</li>
+                <li>Item Beta</li>
+                <li>Item Gamma</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        angular.module('foodApp', [])
+        .controller('foodController', function($scope) {
+            $scope.selectedOption = ''; // Initially, no option is selected
+            
+            // Function to select an option
+            $scope.selectOption = function(option) {
+                $scope.selectedOption = option;
+            }
+        });
+    </script>
+</body>
+</html>

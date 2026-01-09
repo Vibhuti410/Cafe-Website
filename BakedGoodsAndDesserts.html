@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="foodApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 130%;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px; /* Adjust the padding to leave space around the image */
+        }
+
+        .centered {
+            text-align: center;
+        }
+        .food-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px; /* Add margin space below the image */
+        }
+
+        .food-list li {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .centered img {
+            width: 100%; /* Fit the image to the container width */
+            max-width: 1050px; /* Limit the maximum width of the image */
+            height: auto; /* Maintain aspect ratio */
+        }
+
+
+        .food-options {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px; /* Add margin space below the image */
+            display:flex;
+        }
+
+        .food-options li {
+            font-size: 20px;
+            margin-bottom: 10px;
+            margin-right: 20px;
+        }
+        .food-options li:hover {
+            cursor:pointer ; /* Change cursor to pointer on hover */
+        }
+
+        .selected-option {
+            font-weight: bold;
+            list-style: none;
+        }
+
+        .option-details {
+            font-size: 18px;
+            margin-top: 5px;
+            text-align: center;
+            list-style: none;
+        }
+        .option-details ul li{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" ng-controller="foodController">
+        <div class="centered">
+            <img src="image6menu.jpg" alt="Food Image">
+        </div>
+        <ul class="food-list centered">
+            <li><b> D E S S E R T S </b></li>
+            <li><i>Every day, All day.</i></li>
+        </ul>
+        <ul class="food-options centered">
+            <li ng-click="selectOption('Baked Goods & Desserts')" ng-class="{ 'selected-option': selectedOption === 'Baked Goods & Desserts' }">Baked Goods & Desserts</li>
+            <li ng-click="selectOption('Sweet Empanadas')" ng-class="{ 'selected-option': selectedOption === 'Sweet Empanadas' }"> Sweet Empanadas</li>
+            <li ng-click="selectOption('Ice Cream')" ng-class="{ 'selected-option': selectedOption === 'Ice Cream' }">Ice Cream</li>
+        </ul>
+        <div class="option-details">
+            <p ng-show="selectedOption === 'Baked Goods & Desserts'">
+                <ul ng-show="selectedOption=='Baked Goods & Desserts'">
+                    <li>Baked Goods & Desserts</li></br>
+                    <li><b>MEDIALUNA</b></li>
+                    <li>Croissant.</li></br>
+                    <li><b>PASTA FROLA</b></li>
+                    <li>Dulce de membrillo (quince) sweet tart</li></br>
+                    <li><b>PEPAS</b></li>
+                    <li>Dulce de membrillo (quince) cookies.</li></br>
+                    <li><b>ALFAJORCITOS DE MAICENA</b></li>
+                    <li>House baked sandwich cookie filled with dulce de leche. Rolled in coconut.</li></br>
+                    <li><b>FRUIT SALAD small VGz</b></li>
+                    <li>Freshly cut seasonal fruits.</li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+            <p ng-show="selectedOption === 'Sweet Empanadas'">
+                <ul ng-show="selectedOption=='Sweet Empanadas'">
+                    <li>Sweet Empanadas.</li></br>
+                    <li><b>Dulce de leche</b></li>
+                    <li>Dulce de leche and pecan</li></br>
+                    <li><b>Membrillo</b></li>
+                    <li>Dulce de membrillo (quince) and cheese.</li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+            <p ng-show="selectedOption === 'Ice Cream'">
+                <ul ng-show="selectedOption=='Ice Cream'">
+                    <li>Ice Cream.</li></br>
+                    <li><b>Affogato</b></br>Two scoops of Taos Cow ice cream and a shot of espresso</li></br>
+                    <li><b>Cotton Candy</b></li></br>
+                    <li><b>Belgian Chocolate</b></li></br>               
+                    <li><b>Blueberry</b></li></br>
+                    <li><a href="menu.html">Main Menu</a></li>
+                </ul>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        angular.module('foodApp', [])
+        .controller('foodController', function($scope) {
+            $scope.selectedOption = 'Baked Goods & Desserts'; // Initially,sandwiches option is selected
+            
+            // Function to select an option
+            $scope.selectOption = function(option) {
+                $scope.selectedOption = option;
+            }
+        });
+    </script>
+</body>
+</html>

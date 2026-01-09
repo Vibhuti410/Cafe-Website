@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menus</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #70615c;
+    }
+
+    #menuFrame {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .menu-item {
+      margin: 20px;
+      text-align: center;
+      flex: 1 1 calc(50% - 40px); /* This makes each menu item take up 50% width with a margin of 20px on each side */
+    }
+
+    .menu-item img {
+      max-width: 80%;
+      height: auto;
+    }
+
+    .menu-item p {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .menu-item a {
+      text-decoration: none; /* Remove underline from links */
+      color: inherit; /* Inherit text color from parent */
+      display: block; /* Make the whole area clickable */
+    }
+  </style>
+</head>
+<body>
+  <div id="menuFrame">
+    <div class="menu-item">
+      <a href="Empanadasmenu.html">
+      <img src="Empanadas.jpg" alt="Empanadas">
+      <p>Empanadas</p>
+    </a>
+    </div>
+    <div class="menu-item">
+      <a href="lunchmenu.html">
+      <img src="Lunch.jpg" alt="Lunch">
+      <p>Lunch</p>
+      </a>
+    </div>
+    <div class="menu-item">
+      <a href="breakfastmenu.html">
+      <img src="Breakfast.jpg" alt="Breakfast">
+      <p>Breakfast</p>
+      </a>
+    </div>
+    <div class="menu-item">
+      <a href="brunchmenu.html">
+      <img src="Brunch.jpg" alt="Brunch">
+      <p>Brunch</p>
+      </a>
+    </div>
+    <div class="menu-item">
+      <a href="HotandColddrinkmenu.html">
+      <img src="Hot and cold drinks.jpg" alt="Hot and cold drinks">
+      <p>Hot and cold drinks</p>
+      </a>
+    </div>
+    <div class="menu-item">
+      <a href="BakedGoodsAndDesserts.html">
+      <img src="Baked goods and desserts.jpg" alt="Baked goods and desserts">
+      <p>Baked goods and desserts</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
+
+

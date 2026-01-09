@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clickable Videos</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+  .video-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 120vh; /* Adjust as needed */
+}
+
+.video-wrapper {
+  position: relative;
+  margin-bottom: 20px; /* Adjust spacing between videos */
+}
+
+.video {
+  width: 640px; /* Adjust video width */
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px; /* Adjust icon size */
+  height: 50px; /* Adjust icon size */
+  background-image: url('play-icon.png'); /* Replace with your arrow icon */
+  background-size: cover;
+  cursor: pointer;
+}
+
+.tagline {
+  text-align: center;
+  margin-top: 10px; /* Adjust spacing between video and tagline */
+}
+
+  </style>
+</head>
+<body>
+
+<div class="video-container">
+  <div class="video-wrapper">
+    <video class="video" id="musicjamsession" controls>
+      <source src="musicjamsession.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="play-icon" onclick="playVideo('musicjamsession')"></div>
+    <div class="tagline">Music jam session</div>
+  </div>
+
+  <div class="video-wrapper">
+    <video class="video" id="Baking" controls>
+      <source src="Baking.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="play-icon" onclick="playVideo('Baking')"></div>
+    <div class="tagline">Baking lesson</div>
+  </div>
+
+  <div class="video-wrapper">
+    <video class="video" id="BrewingSession" controls>
+      <source src="BrewingSession.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="play-icon" onclick="playVideo('BrewingSession')"></div>
+    <div class="tagline">Brewing Session</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
